@@ -14,32 +14,20 @@ const SLIDES = [
     primaryHref: '/products',
     secondaryLabel: 'Contact Sales',
     secondaryHref: '/contact',
-    image: '/images/machine-a3-double-auto.webp',
-    alt: 'UFS A3 Double Tray Hydraulic Automatic PVC ID Card Fusing Machine',
+    image: '/images/hero-banner-1.webp',
+    alt: 'Universal Fusing Systems PVC ID Card Fusing Machine and ID Card Samples',
   },
   {
     badge: '100–200 Bar Hydraulic • Air with Water Cooling',
-    headline: 'Industrial A3 & A4 Multi-Tray Fusing Systems',
+    headline: 'Industrial A3 & A4 Multi-Tray Fusing & Cutting Systems',
     description:
-      'Available in 1 to 5 tray configurations with glossy/matte plates, Plug & Start calibration, and 2-year manufacturing warranty with online support.',
+      'Complete PVC ID card production line from compact A5 units to 5-tray A3 fusers and 5-year warranty motorized card cutters.',
     primaryLabel: 'Explore Fusing Range',
     primaryHref: '/pvc-id-card-fusing-machines',
     secondaryLabel: 'Request a Quote',
     secondaryHref: '/quote',
-    image: '/images/machine-a3-five-tray.webp',
-    alt: 'UFS A3 Five Tray 50,000 Cards Per Day PVC ID Card Fusing Machine',
-  },
-  {
-    badge: '5-Year Warranty • 1,000 Cards Per Hour',
-    headline: 'Automatic Motorized PVC ID Card Cutters',
-    description:
-      'Precision 54mm × 85mm single-card die punching for 0.3mm to 0.8mm PVC, RF/UHF, and magnetic stripe cards on standard 220V single-phase power.',
-    primaryLabel: 'View Card Cutter',
-    primaryHref: '/products/automatic-id-card-cutter',
-    secondaryLabel: 'Contact Sales',
-    secondaryHref: '/contact',
-    image: '/images/machine-id-cutter.webp',
-    alt: 'UFS Automatic Motorized PVC ID Card Cutter Machine',
+    image: '/images/hero-banner-2.webp',
+    alt: 'Universal Fusing Systems Multi-Machine Industrial Showroom Lineup',
   },
 ];
 
@@ -49,7 +37,7 @@ export function Hero() {
   useEffect(() => {
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % SLIDES.length);
-    }, 6000);
+    }, 6500);
     return () => clearInterval(timer);
   }, []);
 
@@ -58,29 +46,21 @@ export function Hero() {
   const nextSlide = () => setIndex((i) => (i + 1) % SLIDES.length);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-r from-[#0B1736] via-navy to-royal text-white min-h-[470px] sm:min-h-[520px] flex items-center">
-      {/* Subtle machine visual on the right backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 w-full lg:w-1/2 flex items-center justify-end pr-8 sm:pr-16 opacity-25 lg:opacity-90"
-      >
-        <div className="relative flex items-center justify-center">
-          <div className="absolute h-72 w-72 rounded-full bg-cyan/20 blur-3xl" />
-          <img
-            src={slide.image}
-            alt={slide.alt}
-            width={420}
-            height={420}
-            fetchPriority="high"
-            className="relative max-h-[380px] w-auto object-contain drop-shadow-2xl rounded-2xl bg-white/95 p-4"
-          />
-        </div>
-      </div>
+    <section className="relative overflow-hidden bg-navy text-white min-h-[460px] sm:min-h-[520px] flex items-center">
+      {/* Blurred full-bleed background image without overlapping cards */}
+      <img
+        src={slide.image}
+        alt={slide.alt}
+        width={1672}
+        height={941}
+        fetchPriority="high"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center blur-[2px] scale-105 transition-opacity duration-500"
+      />
 
-      {/* Left gradient scrim so text stays sharp */}
+      {/* Directional navy gradient scrim for crisp text contrast */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B1736] via-[#0B1736]/90 to-transparent lg:w-3/4"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B1736]/95 via-[#0B1736]/75 to-[#0B1736]/25"
       />
 
       {/* Left Arrow */}
@@ -103,10 +83,10 @@ export function Hero() {
         <ChevronRight className="h-5 w-5" />
       </button>
 
-      {/* Main Content */}
+      {/* Left-aligned Text Content (no overlapping machine boxes) */}
       <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-14 lg:px-16 py-14">
-        <div className="max-w-2xl space-y-5">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan/40 bg-royal/40 px-3.5 py-1.5 text-xs font-semibold text-cyan backdrop-blur-sm">
+        <div className="max-w-xl space-y-5">
+          <div className="inline-flex items-center gap-2 rounded-full border border-cyan/40 bg-navy/60 px-3.5 py-1.5 text-xs font-semibold text-cyan backdrop-blur-sm">
             <Factory className="h-3.5 w-3.5" />
             <span>{slide.badge}</span>
           </div>
@@ -121,7 +101,7 @@ export function Hero() {
             </p>
           )}
 
-          <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">
+          <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
             {slide.description}
           </p>
 
@@ -135,7 +115,7 @@ export function Hero() {
             </Link>
             <Link
               href={slide.secondaryHref}
-              className="inline-flex items-center gap-2 rounded-full border border-white/35 bg-white/10 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/20 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-navy/40 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/20 transition-colors"
             >
               <span>{slide.secondaryLabel}</span>
             </Link>
