@@ -60,14 +60,14 @@ export function Navbar() {
       </div>
 
       {/* Main White Navigation Bar */}
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5 group">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
+        <Link href="/" className="flex items-center gap-3 group">
           <img
             src="/images/logo-uf.webp"
             alt="Universal Fusing Systems (UFS) Logo"
-            width={44}
-            height={36}
-            className="h-10 w-auto rounded-md object-contain"
+            width={64}
+            height={54}
+            className="h-12 sm:h-14 w-auto rounded-md object-contain"
           />
           <div className="flex flex-col">
             <span className="text-base sm:text-lg font-extrabold tracking-tight text-navy group-hover:text-royal transition-colors leading-none">
