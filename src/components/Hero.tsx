@@ -14,8 +14,6 @@ const SLIDES = [
     primaryHref: '/products',
     secondaryLabel: 'Contact Sales',
     secondaryHref: '/contact',
-    image: '/images/hero-banner-1.webp',
-    alt: 'Universal Fusing Systems PVC ID Card Fusing Machine and ID Card Samples',
   },
   {
     badge: '100–200 Bar Hydraulic • Air with Water Cooling',
@@ -26,8 +24,6 @@ const SLIDES = [
     primaryHref: '/pvc-id-card-fusing-machines',
     secondaryLabel: 'Request a Quote',
     secondaryHref: '/quote',
-    image: '/images/hero-banner-2.webp',
-    alt: 'Universal Fusing Systems Multi-Machine Industrial Showroom Lineup',
   },
 ];
 
@@ -46,23 +42,7 @@ export function Hero() {
   const nextSlide = () => setIndex((i) => (i + 1) % SLIDES.length);
 
   return (
-    <section className="relative overflow-hidden bg-navy text-white min-h-[460px] sm:min-h-[520px] flex items-center">
-      {/* Blurred full-bleed background image without overlapping cards */}
-      <img
-        src={slide.image}
-        alt={slide.alt}
-        width={1672}
-        height={941}
-        fetchPriority="high"
-        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center blur-[2px] scale-105 transition-opacity duration-500"
-      />
-
-      {/* Directional navy gradient scrim for crisp text contrast */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0B1736]/95 via-[#0B1736]/75 to-[#0B1736]/25"
-      />
-
+    <section className="relative overflow-hidden bg-gradient-to-br from-[#0B1736] via-navy to-royal text-white min-h-[420px] sm:min-h-[460px] flex items-center">
       {/* Left Arrow */}
       <button
         type="button"
@@ -83,10 +63,10 @@ export function Hero() {
         <ChevronRight className="h-5 w-5" />
       </button>
 
-      {/* Left-aligned Text Content (no overlapping machine boxes) */}
+      {/* Content */}
       <div className="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-14 lg:px-16 py-14">
-        <div className="max-w-xl space-y-5">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan/40 bg-navy/60 px-3.5 py-1.5 text-xs font-semibold text-cyan backdrop-blur-sm">
+        <div className="max-w-2xl space-y-5">
+          <div className="inline-flex items-center gap-2 rounded-full border border-cyan/40 bg-navy/60 px-3.5 py-1.5 text-xs font-semibold text-cyan">
             <Factory className="h-3.5 w-3.5" />
             <span>{slide.badge}</span>
           </div>
@@ -101,7 +81,7 @@ export function Hero() {
             </p>
           )}
 
-          <p className="text-sm sm:text-base text-slate-200 leading-relaxed">
+          <p className="text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">
             {slide.description}
           </p>
 
@@ -115,7 +95,7 @@ export function Hero() {
             </Link>
             <Link
               href={slide.secondaryHref}
-              className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-navy/40 px-6 py-3 text-sm font-bold text-white backdrop-blur-sm hover:bg-white/20 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-white/40 bg-white/10 px-6 py-3 text-sm font-bold text-white hover:bg-white/20 transition-colors"
             >
               <span>{slide.secondaryLabel}</span>
             </Link>
